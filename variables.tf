@@ -13,6 +13,9 @@ Optional:
         - flow_logs_enabled (optional)
         - flow_logs_s3_bucket (optional)
         - flow_logs_s3_prefix (optional)
+    - timeouts (block):
+        - create (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -26,6 +29,10 @@ EOT
       flow_logs_enabled   = optional(bool)
       flow_logs_s3_bucket = optional(string)
       flow_logs_s3_prefix = optional(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      update = optional(string)
     }))
   }))
   # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
